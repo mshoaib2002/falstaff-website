@@ -170,7 +170,7 @@ h3 { font-size: 1.5rem; }
   font-size: clamp(3.6rem, 11vw, 7.5rem); font-style: italic; color: var(--creme);
   margin: 0; letter-spacing: .01em; text-shadow: 0 6px 30px rgba(0,0,0,.35);
 }
-.hero .ondertitel { font-size: .9rem; letter-spacing: .4em; text-transform: uppercase; color: var(--goud-licht); margin: .4rem 0 0; font-weight: 700; }
+.hero .ondertitel { font-size: clamp(1.05rem, 1.7vw, 1.3rem); letter-spacing: .32em; text-transform: uppercase; color: var(--goud-licht); margin: .4rem 0 0; font-weight: 700; }
 .hero .slogan { font-family: var(--serif); font-style: italic; font-size: clamp(1.25rem, 2.4vw, 1.6rem); max-width: 34ch; margin: 0 auto 2.2rem; color: #f6dfc0; }
 .hero .knoppen { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 .scroll-hint { position: absolute; bottom: 2.4rem; left: 50%; transform: translateX(-50%); color: var(--goud-licht); opacity: .8; animation: zweef 2.4s ease-in-out infinite; z-index: 1; }
@@ -303,7 +303,9 @@ section { padding: clamp(4.5rem, 9vw, 7.5rem) 0; }
 .taalkeuze nav { display: flex; gap: .8rem; flex-wrap: wrap; justify-content: center; }
 .nav.open { background: var(--bordeaux-donker); }
 @media (max-width: 560px) {
-  .hero .ondertitel { letter-spacing: .2em; font-size: .74rem; }
+  .hero .ondertitel { letter-spacing: .2em; font-size: .95rem; line-height: 1.6; }
+  .hero .ondertitel span { display: block; }
+  .hero .ondertitel .punt { display: none; }
   .pagina-kop .eyebrow { letter-spacing: .16em; font-size: .7rem; }
 }
 

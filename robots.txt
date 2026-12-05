@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://falstaffbrussel.be/sitemap.xml

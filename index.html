@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Falstaff – Brasserie &amp; Restaurant · 1903 · Bruxelles</title>
+  <meta name="description" content="Falstaff, brasserie Art nouveau face à la Bourse de Bruxelles · Art-nouveaubrasserie tegenover de Beurs van Brussel · Art Nouveau brasserie opposite the Brussels Stock Exchange.">
+  <link rel="alternate" hreflang="fr" href="https://falstaffbrussel.be/fr/index.html">
+  <link rel="alternate" hreflang="nl" href="https://falstaffbrussel.be/nl/index.html">
+  <link rel="alternate" hreflang="en" href="https://falstaffbrussel.be/en/index.html">
+  <link rel="alternate" hreflang="x-default" href="https://falstaffbrussel.be/">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Kies de taal: eerder gekozen taal, anders de taal van de browser, anders Engels. */
+    (function () {
+      var talen = ['fr', 'nl', 'en'], keuze = null;
+      try { keuze = localStorage.getItem('falstaff-taal'); } catch (e) {}
+      if (talen.indexOf(keuze) < 0) {
+        keuze = 'en';
+        var voorkeur = navigator.languages || [navigator.language || ''];
+        for (var i = 0; i < voorkeur.length; i++) {
+          var t = (voorkeur[i] || '').slice(0, 2).toLowerCase();
+          if (talen.indexOf(t) >= 0) { keuze = t; break; }
+        }
+      }
+      location.replace(keuze + '/index.html' + location.hash);
+    })();
+  </script>
+</head>
+<body class="taalkeuze">
+  <main>
+    <img src="assets/logo-glasraam.png" alt="" width="120" height="120">
+    <h1>Falstaff</h1>
+    <p class="ondertitel">Brasserie &amp; Restaurant · 1903</p>
+    <nav>
+      <a class="knop knop-goud" href="fr/index.html" lang="fr">Français</a>
+      <a class="knop knop-goud" href="nl/index.html" lang="nl">Nederlands</a>
+      <a class="knop knop-goud" href="en/index.html" lang="en">English</a>
+    </nav>
+  </main>
+</body>
+</html>

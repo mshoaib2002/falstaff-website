@@ -2,32 +2,27 @@
    RESERVERINGSWIDGET – INSTELLINGEN
    ------------------------------------------------------------------
    Dit is het ENIGE bestand dat je moet aanpassen om een
-   reserveringssysteem (resOS, TheFork, Zenchef, Guestplan, ...)
-   aan de site te koppelen. Kies één van de twee manieren:
+   reserveringssysteem aan de site te koppelen.
 
-   1) embedCode  – plak hier de volledige HTML/script-code die je
-                   reserveringssysteem je geeft ("widget code",
-                   "embed code", "Link & widget"). Alles tussen de
-                   backticks ` ` laten staan.
+   embedCode   – de code die resOS (of een ander systeem) je geeft.
+                 {{taal}}      wordt automatisch fr / nl / en
+                 {{knoptekst}} wordt automatisch "Réserver" / "Reserveren" / "Book a table"
+   boekingsUrl – alleen gebruiken als je geen embedCode hebt.
 
-   2) boekingsUrl – heb je alleen een link naar een boekingspagina
-                   (bv. https://.../falstaff)? Zet die hier; de pagina
-                   wordt dan in een kader getoond.
-
-   Laat beide leeg ('') en bezoekers zien een nette melding met
-   telefoon en e-mail, zodat ze toch kunnen reserveren.
+   Laat beide leeg ('') en bezoekers zien een melding met
+   telefoon en e-mail.
    ================================================================== */
 
 window.FALSTAFF_RESERVERING = {
-  // Naam van het systeem (alleen ter info, wordt niet getoond)
-  systeem: 'nog niet gekozen',
+  systeem: 'resOS',
 
-  // Manier 1: plak de embed-code van je reserveringssysteem
-  embedCode: ``,
+  // resOS booking widget v3 (Settings & add-ons > General > Link & widget)
+  embedCode: `<!-- Resos Booking widget v3 script START -->
+<a class="resos-booking-widget" href="https://falstaff.resos.com/booking?lang={{taal}}" data-lang="{{taal}}" data-restaurant-id="NJBNKm5ffo7463JRd" data-domain="falstaff.resos.com">{{knoptekst}}</a><div id="resos-booking-script-3" style="text-align:center;opacity:0.6;font-size:70%;margin-top:10px;"><a target="_blank" rel="noopener" href="https://resos.com/?utm_source=restaurantsite&utm_medium=bookingwidget&utm_term=Powered-by-Resos&utm_content=widget-v3">Powered by Resos</a></div><script type="text/javascript">(function() {const scr=document.createElement("script");scr.src="https://falstaff.resos.com/embed/booking/widget.js?ts="+new Date().getTime();document.getElementById("resos-booking-script-3").appendChild(scr);})()</script>
+<!-- Resos Booking widget v3 script END -->`,
 
-  // Manier 2: link naar een online boekingspagina
+  // Directe link naar de boekingspagina (ook te gebruiken in Google / Facebook)
   boekingsUrl: '',
 
-  // Hoogte van het kader bij manier 2 (in pixels)
   hoogte: 720
 };

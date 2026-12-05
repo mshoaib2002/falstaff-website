@@ -306,3 +306,12 @@ section { padding: clamp(4.5rem, 9vw, 7.5rem) 0; }
   .hero .ondertitel { letter-spacing: .2em; font-size: .74rem; }
   .pagina-kop .eyebrow { letter-spacing: .16em; font-size: .7rem; }
 }
+
+/* resOS-widget: knop zolang de widget laadt, of als hij niet laadt */
+.widget-kader.met-widget { min-height: 0; text-align: center; }
+.widget-kader a.resos-booking-widget {
+  display: inline-flex; align-items: center; padding: .95rem 1.8rem; border-radius: 999px;
+  background: var(--bordeaux); color: var(--creme); text-decoration: none;
+  font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: .95rem;
+}
+.widget-kader #resos-booking-script-3 a { color: var(--inkt-zacht); }

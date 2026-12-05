@@ -51,11 +51,16 @@
   var kader = document.getElementById('reserveer-widget');
   var cfg = window.FALSTAFF_RESERVERING;
   if (kader && cfg) {
-    var code = (cfg.embedCode || '').trim();
+    var taal = (document.documentElement.lang || 'en').slice(0, 2);
+    var knoptekst = kader.getAttribute('data-knoptekst') || 'Book a table';
+    var code = (cfg.embedCode || '').trim()
+      .replace(/\{\{taal\}\}/g, taal)
+      .replace(/\{\{knoptekst\}\}/g, knoptekst);
     var url = (cfg.boekingsUrl || '').trim();
 
     if (code) {
       kader.innerHTML = '';
+      kader.classList.add('met-widget');
       var tmp = document.createElement('div');
       tmp.innerHTML = code;
       // Scripts die via innerHTML binnenkomen worden niet uitgevoerd,
